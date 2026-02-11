@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบค้นหาตัวตน</title>
+
+<style>
+body {
+  font-family: "Prompt", sans-serif;
+  background: #fdf6f9;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #d88ca0;
+}
+
+.card {
+  background: white;
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background: #f8c8dc;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #f4a6c1;
+}
+
+.hidden {
+  display: none;
+}
+
+img {
+  width: 180px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ แบบทดสอบค้นหาตัวตน ✨</h1>
+
+<div class="card" id="quizBox">
+  <p id="questionText"></p>
+  <div id="answerButtons"></div>
+</div>
+
+<div class="card hidden" id="resultBox">
+  <h2 id="resultText"></h2>
+  <img id="resultImg">
+  <button onclick="restart()">ทำใหม่อีกครั้ง</button>
+</div>
+
+<script>
+const questions = [
+{
+  text: "1. วันว่างในฝันของคุณคือ?",
+  answers: [
+    { text: "อยู่บ้านเงียบ ๆ 📚", type: "calm" },
+    { text: "ออกไปเจอเพื่อน 🌷", type: "social" },
+    { text: "ลองอะไรใหม่ ๆ 🎨", type: "creative" }
+  ]
+},
+{
+  text: "2. เวลาเครียดคุณจะ...",
+  answers: [
+    { text: "อยู่คนเดียวก่อน 🌙", type: "calm" },
+    { text: "โทรหาเพื่อน ☎️", type: "social" },
+    { text: "หางานอดิเรกทำ 🎧", type: "creative" }
+  ]
+},
+{
+  text: "3. คุณชอบบรรยากาศแบบไหน?",
+  answers: [
+    { text: "คาเฟ่เงียบ ๆ ☕", type: "calm" },
+    { text: "งานปาร์ตี้ 🎉", type: "social" },
+    { text: "ที่แปลกใหม่ 🌈", type: "creative" }
+  ]
+},
+{
+  text: "4. เพื่อนมองคุณว่า...",
+  answers: [
+    { text: "นิ่ง สุขุม 🌿", type: "calm" },
+    { text: "ร่าเริง เข้าสังคม 💕", type: "social" },
+    { text: "มีไอเดียเสมอ ✨", type: "creative" }
+  ]
+},
+{
+  text: "5. คุณตัดสินใจจาก...",
+  answers: [
+    { text: "เหตุผล 🧠", type: "calm" },
+    { text: "ความรู้สึก ❤️", type: "social" },
+    { text: "แรงบันดาลใจ 🌟", type: "creative" }
+  ]
+},
+{
+  text: "6. สีที่คุณชอบ?",
+  answers: [
+    { text: "โทนอ่อน ๆ 🤍", type: "calm" },
+    { text: "สีสดใส 💛", type: "social" },
+    { text: "สีแปลกตา 💜", type: "creative" }
+  ]
+},
+{
+  text: "7. คุณอยากเป็นคนแบบไหน?",
+  answers: [
+    { text: "มั่นคง สงบ 🕊️", type: "calm" },
+    { text: "อบอุ่น ใจดี 🌸", type: "social" },
+    { text: "สร้างสรรค์ ไม่เหมือนใคร 🌟", type: "creative" }
+  ]
+}
+];
+
+let currentQuestion = 0;
+let score = { calm: 0, social: 0, creative: 0 };
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById("questionText").innerText = q.text;
+
+  const buttonsDiv = document.getElementById("answerButtons");
+  buttonsDiv.innerHTML = "";
+
+  q.answers.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.innerText = answer.text;
+    btn.onclick = () => selectAnswer(answer.type);
+    buttonsDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(type) {
+  score[type]++;
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quizBox").classList.add("hidden");
+  document.getElementById("resultBox").classList.remove("hidden");
+
+  let highest = Object.keys(score).reduce((a, b) =>
+    score[a] > score[b] ? a : b
+  );
+
+  let resultText = "";
+  let resultImg = "";
+
+  if (highest === "calm") {
+    resultText = "🌿 คุณคือสายสงบ อ่อนโยน และลึกซึ้ง";
+    resultImg = "https://i.imgur.com/8Km9tLL.png";
+  } else if (highest === "social") {
+    resultText = "🌸 คุณคือสายอบอุ่น เข้ากับคนเก่ง";
+    resultImg = "https://i.imgur.com/jxWqIBf.png";
+  } else {
+    resultText = "✨ คุณคือสายสร้างสรรค์ ไอเดียล้ำ";
+    resultImg = "https://i.imgur.com/4AiXzf8.jpeg";
+  }
+
+  document.getElementById("resultText").innerText = resultText;
+  document.getElementById("resultImg").src = resultImg;
+}
+
+function restart() {
+  currentQuestion = 0;
+  score = { calm: 0, social: 0, creative: 0 };
+  document.getElementById("quizBox").classList.remove("hidden");
+  document.getElementById("resultBox").classList.add("hidden");
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
